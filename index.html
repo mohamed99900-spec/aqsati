@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أقساطي — منظّم الأقساط الشهرية بالجنيه المصري</title>
+<meta name="description" content="أداة عربية لتجميع أقساطك: القسط الشهري الكلي، نسبته من دخلك، إجمالي المتبقي، وجدول الـ12 شهر الجايين بأثقل شهر. كل الحسابات على جهازك.">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true">أ</span>
+    <span class="brand-text"><b>أقساطي</b><small>منظّم الأقساط الشهرية</small></span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="أقسام الأداة">
+    <button class="tab is-on" data-tab="list" role="tab" aria-selected="true">أقساطي</button>
+    <button class="tab" data-tab="plan" role="tab" aria-selected="false">الجدول</button>
+    <button class="tab" data-tab="tips" role="tab" aria-selected="false">نصايح</button>
+  </nav>
+  <div class="top-actions">
+    <button class="btn btn-ghost btn-sm" id="resetBtn" title="رجوع للأمثلة الافتراضية">تصفير</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> شغالة من غير إنترنت · مفيش تسجيل</p>
+      <h1>عندك كام قسط؟<br>اعرف <span class="gold-text">الحمل الشهري</span> قبل ما تزنق.</h1>
+      <p class="lede">اكتب كل قسط: اسمه، قيمته الشهرية، فاضل كام قسط، وبيتحل يوم كام. الأداة تجمع الحمل الشهري، تحسب نسبته من دخلك، تقولك إجمالي اللي عليك وآخر قسط إمتى، وترسم الـ12 شهر الجايين عشان تشوف أثقل شهر قبل ما ييجي. كل حاجة على جهازك.</p>
+    </div>
+  </section>
+
+  <!-- ============ LIST ============ -->
+  <section class="panel is-on" id="panel-list" role="tabpanel" aria-label="قائمة الأقساط">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2 class="card-title">أقساطك</h2>
+
+        <div class="field">
+          <label for="income">دخلك الشهري الصافي (ج.م)</label>
+          <input id="income" type="number" inputmode="numeric" min="0" step="500" value="25000">
+          <p class="hint">اختياري، بس هو اللي بيخلي الأداة تقولك النسبة من دخلك.</p>
+        </div>
+
+        <div class="ap-head"><span>القسط</span><span>شهريًا</span><span>باقي</span><span>يوم</span><span></span></div>
+        <div id="list"></div>
+        <div class="inv-actions">
+          <button class="btn btn-ghost btn-sm add" id="addBtn" type="button">+ قسط جديد</button>
+          <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">نسخ الملخص</button>
+        </div>
+        <p class="hint" style="margin-top:12px">«باقي» = عدد الأقساط اللي لسه هتتدفع. لو خلص قسط، سيب القيمة 0 أو امسحه.</p>
+
+        <div class="warn-box">
+          <b>ملحوظة:</b> الأرقام دي اللي انت كتبتها، مش مرتبطة بأي بنك أو شركة تقسيط. لو القسط فيه فايدة أو مصاريف إدارية، اكتب القسط الفعلي اللي بيتخصم منك.
+        </div>
+      </div>
+
+      <div class="card card-result">
+        <p class="res-label">إجمالي الأقساط شهريًا</p>
+        <p class="big-num"><span id="total">0</span> <span class="cur">ج.م</span></p>
+        <p class="usd" id="ratioLine"></p>
+        <div class="res-split">
+          <div><span>أقساط نشطة</span><b id="count">0</b></div>
+          <div><span>إجمالي المتبقي</span><b id="remaining">0</b></div>
+          <div><span>آخر قسط</span><b id="lastMonth">—</b></div>
+        </div>
+        <div class="bands" id="bands" aria-label="توزيع الأقساط"></div>
+        <div class="mini" id="statusBox">
+          <div class="mini-row"><span>الموقف</span><b class="warn" id="statusTitle">—</b></div>
+          <p class="mini-note" id="statusNote"></p>
+        </div>
+        <div class="quote">
+          <p class="quote-label">أول شهر تخلص فيه من كل الأقساط</p>
+          <p class="quote-val"><span id="freeMonth">—</span></p>
+          <p class="quote-label" id="freeNote" style="margin-top:6px"></p>
+        </div>
+        <p class="foot-note">قاعدة شائعة في التخطيط المالي إن الأقساط متعدّيش 30–35% من الدخل الصافي. دي قاعدة استرشادية مش قانون، والحكم بيرجع لظروفك ومصادر دخلك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="panel" id="panel-plan" role="tabpanel" aria-label="جدول الاثني عشر شهر">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2 class="card-title">الشهور الجاية</h2>
+        <p class="hint" style="margin-bottom:14px">الحمل الشهري على 12 شهر من الشهر الحالي، على حسب عدد الأقساط المتبقية في كل قسط.</p>
+        <div id="plan"></div>
+      </div>
+      <div class="card card-result">
+        <p class="res-label">أثقل شهر في السنة الجاية</p>
+        <p class="big-num"><span id="peakVal">0</span> <span class="cur">ج.م</span></p>
+        <p class="usd" id="peakName"></p>
+        <div class="res-split">
+          <div><span>متوسط شهري</span><b id="avg">0</b></div>
+          <div><span>إجمالي 12 شهر</span><b id="yearTotal">0</b></div>
+          <div><span>شهور فاضية</span><b id="emptyMonths">0</b></div>
+        </div>
+        <div class="deduct" id="planBreak"></div>
+        <p class="foot-note">لو فيه قسط بيفضل بعده أكتر من 12 شهر، الجدول بيوري أول 12 شهر بس، والإجمالي المتبقي في التاب الأول بيحسب كل الأقساط لآخرها.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIPS ============ -->
+  <section class="panel" id="panel-tips" role="tabpanel" aria-label="نصايح">
+    <div class="wrap">
+      <details class="how" open>
+        <summary>قبل ما تاخد قسط جديد</summary>
+        <div class="how-body">
+          <ul class="flags">
+            <li>احسب الحمل الجديد مع القديم قبل التوقيع، مش القسط لوحده. القسط اللي شكله صغير بيبقى كبير لما بيتجمع مع اللي قبله.</li>
+            <li>شوف أثقل شهر في الجدول: الأقساط بتبدأ وتخلص في شهور مختلفة، فممكن شهر واحد يبقى فيه 3 أقساط مع بعض.</li>
+            <li>سيب هامش للمصاريف الطارئة. لو كل دخلك رايح لأقساط، أي مشكلة صغيرة بتبقى قرض جديد.</li>
+            <li>اقرأ إجمالي المبلغ اللي هتدفعه في الآخر، مش القسط بس: الفرق بين سعر الكاش وإجمالي الأقساط هو تكلفة التقسيط الحقيقية.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="how">
+        <summary>لو الأقساط بقت كتير</summary>
+        <div class="how-body">
+          <ul class="flags">
+            <li>ابدأ بالأغلى فايدة أو اللي بيخلص قريب، وسدده بدري لو مفيش غرامة سداد معجّل. اسأل عن الغرامة الأول.</li>
+            <li>متاخدش قرض جديد عشان تسدد قرض قديم من غير ما تحسب التكلفة: غالبًا بتستبدل قسط صغير بأقساط أطول وأغلى.</li>
+            <li>لو الدفع اتأخر، كلّم الشركة قبل ميعاد الاستحقاق. التأخير بيفتح باب غرامات وأحيانًا إجراءات قانونية.</li>
+            <li>لو الأقساط عدّت نص دخلك، ده وقت مراجعة جدية: قلل الالتزامات الجديدة وابدأ بخطة سداد مكتوبة.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="how">
+        <summary>الأرقام دي إيه بالظبط</summary>
+        <div class="how-body">
+          <p><b>الحمل الشهري</b> = مجموع الأقساط اللي لسه بتتدفع الشهر ده.</p>
+          <p><b>إجمالي المتبقي</b> = مجموع (القسط × عدد الأقساط المتبقية) لكل قسط. ده اللي هتدفعه من النهارده لآخر قسط، من غير غرامات أو فوايد مش محسوبة في القسط.</p>
+          <p><b>النسبة من الدخل</b> = الحمل الشهري ÷ دخلك الصافي. لو مكتبتش دخل، الأداة مش هتحسب نسبة.</p>
+          <p>الأداة مش بتوصل بأي بنك أو شركة تقسيط ومش بتجيب أرقام من حد. كل اللي فيها من إدخالك، وبتتخزن على جهازك بس.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="src-title">ملاحظات</p>
+    <ul class="src">
+      <li>كل الأرقام من إدخال المستخدم — مفيش أي بيانات بتتبعت لأي مكان</li>
+      <li>قاعدة الـ30–35% من الدخل قاعدة استرشادية شائعة في التخطيط المالي، مش قانون ومش نصيحة مالية شخصية</li>
+      <li>البيانات الافتراضية في الصفحة أمثلة توضيحية بس</li>
+    </ul>
+    <p class="disclaimer">أداة تنظيم وحساب، مش استشارة مالية. لو الأقساط بقت عبء كبير، كلّم جهة مختصة أو مستشار مالي.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
