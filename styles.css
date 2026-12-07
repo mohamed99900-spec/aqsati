@@ -416,13 +416,20 @@ body.demo{padding-bottom:0}
 input.needs{border-color:rgba(224,114,95,.6) !important;box-shadow:0 0 0 1px rgba(224,114,95,.22)}
 
 /* ---------- أقساطي additions ---------- */
-.aq-row{display:grid;grid-template-columns:1fr 88px 62px 56px 30px;gap:8px;margin-bottom:8px;align-items:center}
-.aq-row input{padding:9px 8px;font-size:.84rem;text-align:center}
-.aq-row input.nm{text-align:right}
-.aq-row .del{width:30px;height:30px;border-radius:9px;border:1px solid rgba(224,114,95,.25);background:rgba(224,114,95,.08);color:#e8a08f;cursor:pointer;font-size:1rem;line-height:1}
-.ap-head{grid-template-columns:1fr 88px 62px 56px 30px}
+.aq-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 58px 52px 110px 30px;gap:8px;align-items:end;margin-bottom:10px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld > span{font-size:.66rem;color:var(--muted-2);padding-right:2px}
+.fld input,.fld select{width:100%;padding:9px 8px;font-size:.84rem;text-align:center}
+.fld.f-nm input{text-align:right}
+.aq-row .del{width:30px;height:30px;border-radius:9px;border:1px solid rgba(224,114,95,.25);background:rgba(224,114,95,.08);color:#e8a08f;cursor:pointer;font-size:1rem;line-height:1;margin-bottom:2px}
 .plan-row{display:grid;grid-template-columns:100px 1fr 92px;align-items:center;gap:10px;font-size:.78rem;margin-bottom:9px}
 .plan-lbl{color:var(--muted);font-variant-numeric:tabular-nums}
 .plan-val{text-align:left;color:var(--cream);direction:ltr;font-variant-numeric:tabular-nums}
 .plan-row.hot .band-fill{background:linear-gradient(90deg,#c08a2e,#f6c86a)}
-@media (max-width:560px){.aq-row,.ap-head{grid-template-columns:1fr 72px 52px 48px 28px;gap:5px}.plan-row{grid-template-columns:78px 1fr 78px}}
+.band-lbl{white-space:normal;line-height:1.35}
+@media (max-width:560px){
+  .aq-row{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"nm nm nm" "a m d" "s s del";gap:8px}
+  .fld.f-nm{grid-area:nm}.fld.f-a{grid-area:a}.fld.f-m{grid-area:m}.fld.f-d{grid-area:d}.fld.f-s{grid-area:s}
+  .aq-row .del{grid-area:del;align-self:end;justify-self:end}
+  .plan-row{grid-template-columns:78px 1fr 78px}
+}

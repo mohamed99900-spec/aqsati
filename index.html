@@ -54,13 +54,12 @@
           <p class="hint">اختياري، بس هو اللي بيخلي الأداة تقولك النسبة من دخلك.</p>
         </div>
 
-        <div class="ap-head"><span>القسط</span><span>شهريًا</span><span>باقي</span><span>يوم</span><span></span></div>
         <div id="list"></div>
         <div class="inv-actions">
           <button class="btn btn-ghost btn-sm add" id="addBtn" type="button">+ قسط جديد</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">نسخ الملخص</button>
         </div>
-        <p class="hint" style="margin-top:12px">«باقي» = عدد الأقساط اللي لسه هتتدفع. لو خلص قسط، سيب القيمة 0 أو امسحه.</p>
+        <p class="hint" style="margin-top:12px">«باقي» = عدد الأقساط اللي لسه هتتدفع. «أول قسط» = أول قسط لسه ما اتدفعش: الشهر ده، أو الشهر الجاي، أو «متأخر» لو فات ميعاده ولسه ما اتدفعش. الحاسبة مش بتفترض إن القسط اتدفع لمجرد إن يوم استحقاقه عدّى.</p>
 
         <div class="warn-box">
           <b>ملحوظة:</b> الأرقام دي اللي انت كتبتها، مش مرتبطة بأي بنك أو شركة تقسيط. لو القسط فيه فايدة أو مصاريف إدارية، اكتب القسط الفعلي اللي بيتخصم منك.
@@ -72,7 +71,7 @@
         <p class="big-num"><span id="total">0</span> <span class="cur">ج.م</span></p>
         <p class="usd" id="ratioLine"></p>
         <div class="res-split">
-          <div><span>أقساط نشطة</span><b id="count">0</b></div>
+          <div><span>مستحق هذا الشهر</span><b id="dueNow">0</b></div>
           <div><span>إجمالي المتبقي</span><b id="remaining">0</b></div>
           <div><span>آخر قسط</span><b id="lastMonth">—</b></div>
         </div>
